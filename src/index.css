@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables / Design Tokens ── */
+:root {
+  --color-bg: #050505;
+  --color-forest: #1B4332;
+  --color-moss: #2D6A4F;
+  --color-emerald: #52B788;
+  --color-sky: #4CC9F0;
+  --color-beige: #F5F5DC;
+  --color-glow: #7CFFB2;
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ── Base Styles ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--color-emerald), var(--color-forest));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--color-glow), var(--color-emerald));
+}
+
+/* scrollbar-color for Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-emerald) #0a0a0a;
+}
+
+/* ── Utility Classes ── */
+
+/* Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-glow) 0%, var(--color-emerald) 50%, var(--color-sky) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(124, 255, 178, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(124, 255, 178, 0.05);
+}
+
+/* Glow */
+.glow {
+  box-shadow: 0 0 30px rgba(124, 255, 178, 0.15), 0 0 60px rgba(82, 183, 136, 0.08);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(124, 255, 178, 0.3), 0 0 40px rgba(82, 183, 136, 0.15);
+}
+
+/* Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Parallax Layer */
+.parallax-layer {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* ── Section Styles ── */
+.section-padding {
+  padding: 120px 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 80px 0;
+  }
+}
+
+/* ── Magnetic Button ── */
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--color-glow), var(--color-emerald), var(--color-sky));
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+.magnetic-btn:hover::before {
+  opacity: 1;
+}
+.magnetic-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--color-bg);
+  z-index: -1;
+}
+
+/* ── Gradient Overlays ── */
+.gradient-bottom {
+  background: linear-gradient(to top, var(--color-bg) 0%, transparent 100%);
+}
+
+.gradient-top {
+  background: linear-gradient(to bottom, var(--color-bg) 0%, transparent 100%);
+}
+
+/* ── Image Hover ── */
+.img-zoom {
+  overflow: hidden;
+  border-radius: 16px;
+}
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ── Layer Utilities ── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
